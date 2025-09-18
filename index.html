@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الآيفا ربما؟</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #d4af37, #f5d66d);
+      font-family: Arial, sans-serif;
+      color: #0b0b0b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 48px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    #quiz-container {
+      margin-top: 50px;
+      width: 80%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 5px solid #d4af37;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 30px #b8892f;
+      position: relative;
+    }
+
+    /* ملصقات زخرفية صغيرة */
+    #quiz-container::before {
+      content: "★";
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 30px;
+      color: #b8892f;
+    }
+    #quiz-container::after {
+      content: "⚔";
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      font-size: 30px;
+      color: #b8892f;
+    }
+
+    .question-text {
+      font-size: 24px;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      border: 3px solid #d4af37;
+      border-radius: 12px;
+      background: #fff8dc;
+      color: #0b0b0b;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d4af37;
+      color: #fff;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      border: 5px solid #d4af37;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      font-size: 22px;
+      line-height: 1.8;
+      box-shadow: 0 0 30px #b8892f;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 50px;
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0b0b0b;
+      text-shadow: 2px 2px 5px #fff8dc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>الآيفا ربما؟</h1>
+
+  <div id="quiz-container">
+    <div id="question" class="question-text"></div>
+    <div id="buttons">
+      <button id="yesBtn">نعم</button>
+      <button id="noBtn">لا</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <div class="footer">صُنع من قبل بيࢪس</div>
+
+  <script>
+    const questions = [
+      "عندما تنظر للمرآة ترى الشيطان؟",
+      "هل رأيت في صمتك علامة أن شيئًا بداخلّك يتغيّر؟",
+      "فقدان الشفقة يجعل اتخاذ القرار أسهل؟",
+      "هل شعرت بتعاطفٍ أقل تجاه من يخطئون مرارًا وتكرارًا؟",
+      "تفضل العقل على العاطفة في مواقف الخطر؟",
+      "الأخوة مجرد كذبة، تتفق؟",
+      "يمكنك الاستمرار في أداء مهمة رغم رؤية ألم الآخرين؟",
+      "المشاعر تعني الضعف، تتفق؟",
+      "تضغط نفسيا على شخص لمعرفة حدوده؟",
+      "تفكر في طرق لطيفة لإغلاق فم أحدهم للأبد؟",
+      "تراقب ردة فعل الآخرين على كلمة قاسية لتعرف مدى تحمّلهم؟",
+      "إخفاء مشاعرك خلف قناع ذهبي يلائمك؟",
+      "تشعر باللذة عندما يحدق بك شخص بارتباك خوفًا من قرارك؟",
+      "قتل أخ لكَ ليس بتلك الصعوبة؟",
+      "فكرت في جعل حادث يبدو عرضيًا ليخدم غرضك؟",
+      "التقييم بالقدرة لا بالإنسانية؟",
+      "تشعر بالرضى حين ترى إنسانًا ينهار بسببك؟",
+      "تفضل أن تكون الشرير في القصة على أن تكون البطل الذي يقدسه الجميع؟",
+      "عندما يتوسّل أحدهم الرحمة ستغلق نافذتك و تترك صوته يتلاشى في الظلام؟",
+      "البقاء مع عقلك لفترة فكرة سيئة؟",
+      "العيش أسوء من الموت، تتفق؟",
+      "هل تستعمل الكذب الهادئ لكسب ثقة أحدهم؟",
+      "لو قرر وحوش الآيفا الانقلاب على المؤسسين، هل ستوفر لهم الأسلحة؟",
+      "العائلة مجرد اسم؟",
+      "هل تمنيت أن تمحو دم أحدهم من دمك كي لا يبقى فيك أثره؟",
+      "هل أنت مستعد لتترك إنسانيتك و تصبح وحشا للآيفا؟"
+    ];
+
+    let currentQuestion = 0;
+    let answers = [];
+
+    const questionEl = document.getElementById('question');
+    const resultEl = document.getElementById('result');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    function showQuestion() {
+      if (currentQuestion < questions.length) {
+        questionEl.textContent = questions[currentQuestion];
+      } else {
+        showResult();
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      answers.push(true);
+      currentQuestion++;
+      showQuestion();
+    });
+
+    noBtn.addEventListener('click', () => {
+      answers.push(false);
+      currentQuestion++;
+      showQuestion();
+    });
+
+    function showResult() {
+      document.getElementById('buttons').style.display = 'none';
+      questionEl.style.display = 'none';
+      resultEl.style.display = 'block';
+
+      const yesCount = answers.filter(a => a === true).length;
+      const noCount = answers.filter(a => a === false).length;
+
+      let title = "";
+      let analysis = "";
+
+      if (yesCount === questions.length) {
+        title = "أنتَ صديق فارسيا المفضل";
+        analysis = "لست إنسانًا بل عاصفة سوداء، دمك لزج بقدر ما هو حي. تبتسم والموت ينحني لك، كل ما حولك يتحطم كزجاج بين أصابعك. أنتَ طعنة تمشي على قدمين.";
+      } else if (yesCount > noCount) {
+        title = "أنتَ وحش الآيفا القادم";
+        analysis = "فيك بقايا إنسان لكنك تتلذذ بدموعه. قلبك نصفه حديد ونصفه رماد، والهاوية تعرف اسمك منذ زمن.";
+      } else if (yesCount === noCount) {
+        title = "أنتَ إبن آزاريا إيفيريا";
+        analysis = "نصفك ملاك ضائع، نصفك قاتل مبتسم. قلبك قناع مزدوج، حين يراك الناس لا يعرفون إن كنتَ المنقذ أم الجلاد. إنك تعيش بين الحافتين، تمشي على حبلٍ فوق الهاوية.";
+      } else if (noCount === questions.length) {
+        title = "أنتَ بريء من أن يفكرو بإختطافك أصلا";
+        analysis = "عذريتك النفسية تُربك حتى الظلال. أنتَ ماء صافٍ في أرض ملعونة، لا تفهم الدم ولا تعرف السيف. مكانك ليس هنا، ولن يكون أبدًا.";
+      } else {
+        title = "تحتاج بعض الدروس عند أخيل و ستكون مؤهلا";
+        analysis = "فيك ضعف الجندي الأول، لكنه ضعف جميل. قابليتك للتشكل تصرخ بأنك لم تُصهر بعد في النار..\
